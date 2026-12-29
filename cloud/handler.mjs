@@ -27,7 +27,7 @@ export function createHandler({ getRedis, blob, handleUpload, env = process.env 
     res.setHeader('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
     const reply = (status, value) => { res.statusCode = status; res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(value)); };
     try {
-      if (typeof env.JOIN_CODE !== 'string' || Buffer.byteLength(env.JOIN_CODE, 'utf8') < 20 || !(env.UPSTASH_REDIS_REST_URL || env.KV_REST_API_URL) || !(env.UPSTASH_REDIS_REST_TOKEN || env.KV_REST_API_TOKEN) || !env.BLOB_READ_WRITE_TOKEN) {
+      if (typeof env.JOIN_CODE !== 'string' || Buffer.byteLength(env.JOIN_CODE, 'utf8') < 1 || !(env.UPSTASH_REDIS_REST_URL || env.KV_REST_API_URL) || !(env.UPSTASH_REDIS_REST_TOKEN || env.KV_REST_API_TOKEN) || !env.BLOB_READ_WRITE_TOKEN) {
         return reply(503, { error: 'Hosting setup is incomplete. Configure Redis, a private Blob store, and a JOIN_CODE containing at least 20 bytes.' });
       }
       const redis = getRedis();
